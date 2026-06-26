@@ -65,6 +65,15 @@ def __getattr__(name):
     if name == "RLOnlineRail":
         from openjiuwen.agent_evolving.agent_rl.online.rail import RLOnlineRail
         return RLOnlineRail
+    if name == "LocalOnlineRLCodeAgentConfig":
+        from openjiuwen.agent_evolving.agent_rl.online import LocalOnlineRLCodeAgentConfig
+        return LocalOnlineRLCodeAgentConfig
+    if name == "build_local_online_rl_rail":
+        from openjiuwen.agent_evolving.agent_rl.online import build_local_online_rl_rail
+        return build_local_online_rl_rail
+    if name == "create_local_online_rl_code_agent":
+        from openjiuwen.agent_evolving.agent_rl.online import create_local_online_rl_code_agent
+        return create_local_online_rl_code_agent
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
@@ -84,6 +93,9 @@ __all__ = [
     "RewardRegistry",
     "RLRail",
     "RLOnlineRail",
+    "LocalOnlineRLCodeAgentConfig",
+    "build_local_online_rl_rail",
+    "create_local_online_rl_code_agent",
     "RLTask",
     "Rollout",
     "RolloutMessage",
